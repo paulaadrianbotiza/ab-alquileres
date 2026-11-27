@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -11,6 +12,7 @@
 <meta name="theme-color" content="#EF3341">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -116,6 +118,94 @@ form button[disabled]{opacity:.6;cursor:wait}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:13px;color:var(--sub)}
 footer img{height:34px;width:auto;display:block}
 footer span{letter-spacing:.1em;text-transform:uppercase}
+/* ===== Movimiento e interactividad ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+button.btn{font:inherit;font-size:16px;cursor:pointer}
+section[id]{scroll-margin-top:72px}
+/* menú */
+header{transition:box-shadow .3s,background .3s}
+.nav{transition:padding .3s var(--ease)}
+.nav img{transition:height .3s var(--ease)}
+header.scrolled{box-shadow:0 6px 24px rgba(42,42,42,.06)}
+header.scrolled .nav{padding-top:8px;padding-bottom:8px}
+header.scrolled .nav img{height:36px}
+.nav nav a:not(.btn){position:relative;padding:6px 0;transition:color .2s}
+.nav nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav nav a:not(.btn):hover,.nav nav a.active{color:var(--red-d)}
+.nav nav a:not(.btn):hover::after,.nav nav a.active::after{transform:scaleX(1)}
+.btn{transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(239,51,65,.25)}
+.btn--ghost:hover{box-shadow:none}
+/* hero */
+.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:up .8s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .07s)}
+.js .hero .eyebrow,.js .hero p,.js .hero .ctas{opacity:0;animation:up .8s var(--ease) forwards}
+.js .hero .eyebrow{animation-delay:.05s}
+.js .hero p{animation-delay:.75s}
+.js .hero .ctas{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.deco{animation:float 9s ease-in-out infinite}
+.deco:nth-child(2){animation-duration:7s;animation-delay:-2s}
+.deco:nth-child(3){animation-duration:11s;animation-delay:-4s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:12px -18px}}
+/* aparición al hacer scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+/* tarjetas */
+.plan{position:relative;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s,background .3s,opacity .8s var(--ease)}
+.plan:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(239,51,65,.12)}
+.plan .ring{transition:transform .5s var(--ease),border-color .3s}
+.plan:hover .ring{transform:rotate(-12deg) scale(1.06);border-color:var(--red)}
+.plan.selected{border:2px solid var(--red);box-shadow:0 0 0 6px rgba(239,51,65,.12)}
+.sel-badge{position:absolute;top:18px;right:18px;display:flex;gap:6px;align-items:center;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
+.sel-badge svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plan.selected .sel-badge{opacity:1;transform:none}
+.plan-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.link-more{text-align:center;font-size:15px;font-weight:500;text-decoration:none;padding:6px}
+.link-more:hover{text-decoration:underline}
+.items li{transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.items li:hover{transform:translateY(-3px);border-color:var(--ring);box-shadow:0 10px 24px rgba(42,42,42,.05)}
+.items .n{transition:background .3s,color .3s}
+.items li:hover .n{background:var(--red);color:#fff;border-color:var(--red)}
+.bigring{transition:transform .8s var(--ease)}
+.svc-l.drawn .bigring{animation:pop .9s var(--ease)}
+@keyframes pop{0%{transform:scale(.6) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+/* tabla */
+td,thead th,tbody th[scope=row]{transition:background .2s}
+tbody tr:not(.grp):hover th,tbody tr:not(.grp):hover td{background:#FFF6F7}
+.colhov{background:#FCE0E3!important}
+.ck{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease)}
+.tbox.drawn .ck,html:not(.js) .ck{stroke-dashoffset:0}
+/* formulario */
+form{transition:box-shadow .4s}
+form.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+select.changed{animation:pulse .9s var(--ease)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,51,65,.5)}100%{box-shadow:0 0 0 10px rgba(239,51,65,0)}}
+form button{position:relative;transition:background .2s,transform .2s var(--ease)}
+form button:hover{transform:translateY(-2px)}
+.spin{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite;margin-right:10px;vertical-align:-3px}
+form button.loading .spin{display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.done{display:none;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:40px 8px}
+form.sent>*:not(.done){display:none}
+form.sent .done{display:flex;animation:up .6s var(--ease)}
+.done svg{width:84px;height:84px;fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.done circle{stroke-dasharray:226;stroke-dashoffset:226;stroke:var(--ring)}
+.done path{stroke-dasharray:40;stroke-dashoffset:40}
+form.sent .done circle{animation:draw .7s var(--ease) forwards}
+form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:28px}
+.done p{margin:0;font-size:16px;line-height:1.6;color:var(--mut);max-width:340px}
+.done button{background:transparent;color:var(--red-d);border:1.5px solid var(--red);padding:0 24px}
+.done button:hover{background:var(--pink)}
+/* reducir movimiento */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .hero h1 .w,.js .hero .eyebrow,.js .hero p,.js .hero .ctas{opacity:1!important;transform:none!important}
+  .ck,.done circle,.done path{stroke-dashoffset:0!important}
+}
+@media (hover:none){.plan:hover,.items li:hover{transform:none;box-shadow:none}}
 @media (max-width:640px){
   .wrap{padding:0 20px}
   .nav nav a:not(.btn){display:none}
@@ -135,8 +225,9 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
   <div class="wrap nav">
     <a href="#top" aria-label="Inicio"><img src="logo.png" alt="Adrián Botiza Inmobiliaria" width="900" height="354"></a>
     <nav>
-      <a href="#modalidades">Modalidades</a>
-      <a href="#comparativa">Comparativa</a>
+      <a href="#modalidades" data-nav="modalidades">Modalidades</a>
+      <a href="#basico" data-nav="servicios">Servicios</a>
+      <a href="#comparativa" data-nav="comparativa">Comparativa</a>
       <a class="btn" href="#contacto">Quiero alquilar</a>
     </nav>
   </div>
@@ -165,26 +256,38 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
       <h2>Elige cómo quieres <span class="accent">alquilar</span></h2>
     </div>
     <div class="plans">
-<article class="plan">
+<article class="plan" data-plan="0">
+  <div class="sel-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Seleccionada</div>
   <div class="ring">01</div>
   <div><h3>Básico</h3><div class="tag">Trámite de alquiler cerrado</div></div>
   <p>Para propietarios que ya han encontrado inquilino y quieren un contrato y una fianza en regla.</p>
   <div class="price"><div class="big">1</div><div class="unit">Mensualidad de renta + IVA</div></div>
-  <a class="btn" href="#basico">Ver qué incluye</a>
+  <div class="plan-actions">
+    <button type="button" class="btn pick" data-plan="0">Elegir Básico</button>
+    <a class="link-more" href="#basico">Ver qué incluye →</a>
+  </div>
 </article>
-<article class="plan plan--hl">
+<article class="plan plan--hl" data-plan="1">
+  <div class="sel-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Seleccionada</div>
   <div class="ring">02</div>
   <div><h3>Estándar</h3><div class="tag">Paquete Alquiler</div></div>
   <p>Para propietarios que quieren delegar todo el proceso: publicación, visitas, selección y firma.</p>
   <div class="price"><div class="big">1,5</div><div class="unit">Mensualidades de renta + IVA</div></div>
-  <a class="btn" href="#estandar">Ver qué incluye</a>
+  <div class="plan-actions">
+    <button type="button" class="btn pick" data-plan="1">Elegir Estándar</button>
+    <a class="link-more" href="#estandar">Ver qué incluye →</a>
+  </div>
 </article>
-<article class="plan">
+<article class="plan" data-plan="2">
+  <div class="sel-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Seleccionada</div>
   <div class="ring">03</div>
   <div><h3>Premium</h3><div class="tag">Gestión integral del alquiler</div></div>
   <p>Para propietarios que quieren olvidarse de la gestión del alquiler mientras dura el contrato.</p>
   <div class="price"><div class="big">6 %</div><div class="unit">De la renta anual + IVA</div></div>
-  <a class="btn" href="#premium">Ver qué incluye</a>
+  <div class="plan-actions">
+    <button type="button" class="btn pick" data-plan="2">Elegir Premium</button>
+    <a class="link-more" href="#premium">Ver qué incluye →</a>
+  </div>
 </article>
     </div>
   </div>
@@ -198,7 +301,7 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
     <h2>Trámite de alquiler cerrado</h2>
     <p class="lead">Tú aportas al inquilino. Nosotros nos encargamos de que todo quede en regla.</p>
     <div class="price"><div class="big">1</div><div class="unit">Mensualidad de renta + IVA</div></div>
-    <a class="btn btn--ghost" href="#contacto">Solicitar este servicio</a>
+    <button type="button" class="btn btn--ghost pick" data-plan="0">Solicitar este servicio</button>
   </div>
   <div class="svc-r">
     <ol class="items"><li><span class="n">01</span><div><strong>Redacción del contrato de arrendamiento (LAU)</strong><span>Preparamos el contrato legal adaptado a vuestra operación y lo revisamos con ambas partes.</span></div></li>
@@ -218,7 +321,7 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
     <h2>Paquete Alquiler</h2>
     <p class="lead">La opción ideal si quieres delegar todo el proceso y las visitas.</p>
     <div class="price"><div class="big">1,5</div><div class="unit">Mensualidades de renta + IVA</div></div>
-    <a class="btn btn--ghost" href="#contacto">Solicitar este servicio</a>
+    <button type="button" class="btn btn--ghost pick" data-plan="1">Solicitar este servicio</button>
   </div>
   <div class="svc-r">
     <ol class="items"><li><span class="n">01</span><div><strong>Reportaje fotográfico</strong><span>Fotografía profesional para que tu vivienda destaque desde el primer anuncio.</span></div></li>
@@ -241,7 +344,7 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
     <h2>Gestión integral del alquiler</h2>
     <p class="lead">Tu alquiler, en buenas manos durante toda la vida del contrato.</p>
     <div class="price"><div class="big">6 %</div><div class="unit">De la renta anual + IVA</div></div>
-    <a class="btn btn--ghost" href="#contacto">Solicitar este servicio</a>
+    <button type="button" class="btn btn--ghost pick" data-plan="2">Solicitar este servicio</button>
   </div>
   <div class="svc-r">
     <ol class="items"><li><span class="n">01</span><div><strong>Cobro y control de la renta</strong><span>Seguimiento mensual de los pagos y aviso inmediato ante cualquier retraso.</span></div></li>
@@ -322,8 +425,14 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
       <label>Mensaje<textarea name="mensaje" rows="3" maxlength="3000"></textarea></label>
       <div class="hp" aria-hidden="true"><label>No rellenar<input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" name="privacidad" required> Acepto que AB Inmobiliaria use estos datos para responder a mi solicitud.</label>
-      <button type="submit">Solicitar información</button>
+      <button type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Solicitar información</span></button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="done" role="status" aria-live="polite">
+        <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><path d="M27 43l10 10 20-21"/></svg>
+        <h3>¡Solicitud enviada!</h3>
+        <p>Gracias. Hemos recibido tus datos y te contactaremos muy pronto.</p>
+        <button type="button" class="again">Enviar otra solicitud</button>
+      </div>
     </form>
   </div>
 </section>
@@ -338,35 +447,122 @@ footer span{letter-spacing:.1em;text-transform:uppercase}
 
 <script>
 (function () {
-  var form = document.getElementById('form');
-  var msg = document.getElementById('msg');
-  var btn = form.querySelector('button');
-  // Preselecciona la modalidad si se llega desde "Solicitar este servicio"
-  document.querySelectorAll('.svc .btn--ghost').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var i = { basico: 0, estandar: 1, premium: 2 }[a.closest('section').id];
-      if (i !== undefined) form.modalidad.selectedIndex = i;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (q, c) { return (c || document).querySelector(q); };
+  var $$ = function (q, c) { return Array.prototype.slice.call((c || document).querySelectorAll(q)); };
+
+  /* 1. Titular palabra a palabra */
+  var h1 = $('.hero h1'), wi = 0;
+  (function split(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (t) {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', wi++); s.textContent = t; frag.appendChild(s);
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1) split(n);
+    });
+  })(h1);
+
+  /* 2. Aparición al hacer scroll (con escalonado entre hermanos) */
+  var groups = ['.head', '.plan', '.svc-l', '.items li', '.svc-r .note', '.tbox', '.fine', '.cta-l', '#form'];
+  groups.forEach(function (sel) {
+    $$(sel).forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
+      el.classList.add('rv');
+      el.style.setProperty('--d', Math.min(sibs.indexOf(el), 7) * 0.08 + 's');
     });
   });
+  function revealed(el) {
+    el.classList.add('in', 'drawn');
+    countUp(el);
+    // Al terminar, quitamos la clase para que los efectos hover respondan sin retardo
+    setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1500);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { revealed(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('.rv').forEach(revealed);
+  }
+
+  /* 3. Contadores de precio */
+  function fmt(v, dec) { return v.toFixed(dec).replace('.', ','); }
+  function countUp(scope) {
+    $$('.big', scope).concat(scope.classList.contains('big') ? [scope] : []).forEach(function (el) {
+      if (el.dataset.done) return; el.dataset.done = 1;
+      var raw = el.textContent.trim(), m = raw.match(/^([\d,]+)(.*)$/); if (!m || reduce) return;
+      var to = parseFloat(m[1].replace(',', '.')), dec = (m[1].split(',')[1] || '').length, suf = m[2], t0 = null, dur = 1100;
+      el.textContent = fmt(0, dec) + suf;
+      requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t; var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(to * e, dec) + suf;
+        if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+      });
+    });
+  }
+
+  /* 4. Menú: encoge al bajar y marca la sección activa */
+  var header = $('header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var navMap = { modalidades: 'modalidades', basico: 'servicios', estandar: 'servicios', premium: 'servicios', comparativa: 'comparativa' };
+  if ('IntersectionObserver' in window) {
+    var cur = {};
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { cur[e.target.id] = e.isIntersecting; });
+      var on = Object.keys(navMap).filter(function (id) { return cur[id]; }).map(function (id) { return navMap[id]; })[0];
+      $$('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === on); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) nio.observe(s); });
+  }
+
+  /* 5. Comparativa: resaltar columna */
+  var table = $('table');
+  function colCells(i) { return $$('tr', table).map(function (r) { return r.cells.length === 4 ? r.cells[i] : null; }).filter(Boolean); }
+  table.addEventListener('mouseover', function (e) {
+    var c = e.target.closest('td, thead th'); $$('.colhov', table).forEach(function (x) { x.classList.remove('colhov'); });
+    if (c && c.cellIndex > 0) colCells(c.cellIndex).forEach(function (x) { x.classList.add('colhov'); });
+  });
+  table.addEventListener('mouseleave', function () { $$('.colhov', table).forEach(function (x) { x.classList.remove('colhov'); }); });
+
+  /* 6. Elegir modalidad → tarjeta seleccionada + formulario */
+  var form = $('#form'), select = form.modalidad, plans = $$('.plan');
+  function markPlan(i) { plans.forEach(function (p) { p.classList.toggle('selected', +p.dataset.plan === i); }); }
+  function choose(i) {
+    select.selectedIndex = i; markPlan(i);
+    select.classList.remove('changed'); void select.offsetWidth; select.classList.add('changed');
+    document.getElementById('contacto').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    form.classList.remove('flash'); void form.offsetWidth; form.classList.add('flash');
+    setTimeout(function () { form.nombre.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+  }
+  $$('.pick').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.plan); }); });
+  select.addEventListener('change', function () { markPlan(select.selectedIndex < 3 ? select.selectedIndex : -1); });
+
+  /* 7. Envío del formulario */
+  var msg = $('#msg'), btn = form.querySelector('button[type=submit]'), lbl = btn.querySelector('.lbl');
   function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { show('err', 'Revisa los campos: nombre, teléfono, un email válido y la aceptación son obligatorios.'); form.reportValidity(); return; }
-    btn.disabled = true; btn.textContent = 'Enviando…'; msg.className = 'msg';
+    btn.disabled = true; btn.classList.add('loading'); lbl.textContent = 'Enviando…'; msg.className = 'msg';
     var data = Object.fromEntries(new FormData(form).entries());
     try {
       var r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok) throw new Error(j.error || 'Error');
-      form.reset();
-      show('ok', '¡Gracias! Hemos recibido tu solicitud y te contactaremos muy pronto.');
+      form.reset(); markPlan(-1); form.classList.add('sent');
     } catch (err) {
       show('err', 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@adrianbotiza.es.');
     } finally {
-      btn.disabled = false; btn.textContent = 'Solicitar información';
+      btn.disabled = false; btn.classList.remove('loading'); lbl.textContent = 'Solicitar información';
     }
   });
+  $('.again', form).addEventListener('click', function () { form.classList.remove('sent'); form.nombre.focus(); });
 })();
 </script>
-</body>
-</html>
