@@ -580,7 +580,9 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Error');
       form.reset(); markPlan(-1); form.classList.add('sent');
     } catch (err) {
-      show('err', 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@adrianbotiza.es.');
+      console.error('[Formulario] FormSubmit respondió:', err.message);
+      if (/activ/i.test(err.message)) show('err', 'Formulario pendiente de activación: revisa el correo de FormSubmit en paula@adrianbotiza.es y pulsa «Activate Form».');
+      else show('err', 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@adrianbotiza.es.');
     } finally {
       btn.disabled = false; btn.classList.remove('loading'); lbl.textContent = 'Solicitar información';
     }
