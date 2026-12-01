@@ -417,7 +417,11 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
       </div>
     </div>
 
-    <form id="form" novalidate>
+    <form id="form" action="https://formsubmit.co/paula@adrianbotiza.es" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Solicitud de alquiler · Web">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
       <div class="ftitle">Cuéntanos sobre tu vivienda</div>
       <div class="row">
         <label>Nombre<input name="nombre" type="text" autocomplete="name" required maxlength="120"></label>
@@ -561,19 +565,20 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
 
   /* 7. Envío del formulario */
   // Envío con FormSubmit (sin servidor propio). Tras activar, puedes sustituir el email por el código aleatorio que te envían.
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/paula@adrianbotiza.es';
+  var FORM_ENDPOINT = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  var fallback = false;
   var msg = $('#msg'), btn = form.querySelector('button[type=submit]'), lbl = btn.querySelector('.lbl');
   function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { show('err', 'Revisa los campos: nombre, teléfono, un email válido y la aceptación son obligatorios.'); form.reportValidity(); return; }
     btn.disabled = true; btn.classList.add('loading'); lbl.textContent = 'Enviando…'; msg.className = 'msg';
+    form._subject.value = 'Solicitud de alquiler · ' + form.modalidad.value.split(' · ')[0] + ' · ' + form.nombre.value;
+    form._next.value = location.origin + location.pathname + '?enviado=1#contacto';
     var data = Object.fromEntries(new FormData(form).entries());
     data.privacidad = data.privacidad ? 'Aceptada' : 'No';
-    data._subject = 'Solicitud de alquiler · ' + data.modalidad.split(' · ')[0] + ' · ' + data.nombre;
-    data._template = 'table';
-    data._captcha = 'false';
     data._replyto = data.email;
+    delete data._next;
     try {
       var r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
       var j = await r.json().catch(function () { return {}; });
@@ -581,12 +586,22 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
       form.reset(); markPlan(-1); form.classList.add('sent');
     } catch (err) {
       console.error('[Formulario] FormSubmit respondió:', err.message);
-      if (/activ/i.test(err.message)) show('err', 'Formulario pendiente de activación: revisa el correo de FormSubmit en paula@adrianbotiza.es y pulsa «Activate Form».');
-      else show('err', 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@adrianbotiza.es.');
+      if (/activ/i.test(err.message)) { show('err', 'Formulario pendiente de activación: revisa el correo de FormSubmit en paula@adrianbotiza.es y pulsa «Activate Form».'); }
+      else {
+        // Plan B: envío clásico (sin AJAX). FormSubmit procesa el envío y vuelve a esta página.
+        lbl.textContent = 'Enviando…';
+        form.privacidad.value = 'Aceptada';
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
     } finally {
       btn.disabled = false; btn.classList.remove('loading'); lbl.textContent = 'Solicitar información';
     }
   });
+  if (/[?&]enviado=1/.test(location.search)) {
+    form.classList.add('sent');
+    history.replaceState(null, '', location.pathname + '#contacto');
+  }
   $('.again', form).addEventListener('click', function () { form.classList.remove('sent'); form.nombre.focus(); });
 })();
 </script>
