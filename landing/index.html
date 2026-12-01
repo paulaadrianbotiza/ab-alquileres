@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -97,6 +96,7 @@ td{text-align:center;padding:13px 16px}
 .cta .eyebrow{color:#fff;margin-top:12px}
 .contact{display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:16px}
 .contact a,.contact div{color:#fff;text-decoration:none;display:flex;gap:12px;align-items:center}
+.contact a:hover{text-decoration:underline;text-underline-offset:4px}
 .contact svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 form{flex:1 1 420px;min-width:0;background:#fff;color:var(--txt);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px;position:relative}
 .ftitle{font-family:'Didact Gothic',sans-serif;font-size:26px;color:var(--ink)}
@@ -118,6 +118,10 @@ form button[disabled]{opacity:.6;cursor:wait}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:32px;padding-bottom:32px;font-size:13px;color:var(--sub)}
 footer img{height:34px;width:auto;display:block}
 footer span{letter-spacing:.1em;text-transform:uppercase}
+.social{display:flex;flex-wrap:wrap;gap:24px;font-size:15px}
+.social a{color:var(--txt);text-decoration:none;display:flex;gap:8px;align-items:center;transition:color .2s}
+.social a:hover{color:var(--red-d)}
+.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* ===== Movimiento e interactividad ===== */
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 button.btn{font:inherit;font-size:16px;cursor:pointer}
@@ -281,9 +285,9 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
 <article class="plan" data-plan="2">
   <div class="sel-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Seleccionada</div>
   <div class="ring">03</div>
-  <div><h3>Premium</h3><div class="tag">Gestión integral del alquiler</div></div>
-  <p>Para propietarios que quieren olvidarse de la gestión del alquiler mientras dura el contrato.</p>
-  <div class="price"><div class="big">6 %</div><div class="unit">De la renta anual + IVA</div></div>
+  <div><h3>Premium</h3><div class="tag">Paquete Alquiler + Gestión integral</div></div>
+  <p>Para propietarios que quieren delegarlo todo: encontrar inquilino y olvidarse de la gestión mientras dura el contrato.</p>
+  <div class="price"><div class="big">1,5 + 6 %</div><div class="unit">1,5 mensualidades + IVA y 6 % de la renta anual + IVA</div></div>
   <div class="plan-actions">
     <button type="button" class="btn pick" data-plan="2">Elegir Premium</button>
     <a class="link-more" href="#premium">Ver qué incluye →</a>
@@ -306,8 +310,11 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
   <div class="svc-r">
     <ol class="items"><li><span class="n">01</span><div><strong>Redacción del contrato de arrendamiento (LAU)</strong><span>Preparamos el contrato legal adaptado a vuestra operación y lo revisamos con ambas partes.</span></div></li>
 <li><span class="n">02</span><div><strong>Firma del contrato</strong><span>Coordinamos y gestionamos la firma del contrato entre propietario e inquilino.</span></div></li>
-<li><span class="n">03</span><div><strong>Depósito de la fianza</strong><span>Tramitamos el depósito de la fianza ante el organismo competente.</span></div></li>
-<li><span class="n">04</span><div><strong>Rescate de la fianza</strong><span>Gestionamos la devolución de la fianza depositada al finalizar el contrato.</span></div></li></ol>
+<li><span class="n">03</span><div><strong>Estudio completo de solvencia</strong><span>Analizamos la solvencia del inquilino que aportas para minimizar el riesgo de impago.</span></div></li>
+<li><span class="n">04</span><div><strong>Certificado de eficiencia energética (CEE)</strong><span>Tramitamos el certificado energético obligatorio para poder alquilar la vivienda.</span></div></li>
+<li><span class="n">05</span><div><strong>Cambio de suministros</strong><span>Gestionamos el cambio de titularidad de los suministros (luz, agua y gas) a nombre del inquilino.</span></div></li>
+<li><span class="n">06</span><div><strong>Depósito de la fianza</strong><span>Tramitamos el depósito de la fianza ante el organismo competente.</span></div></li>
+<li><span class="n">07</span><div><strong>Rescate de la fianza</strong><span>Gestionamos la devolución de la fianza depositada al finalizar el contrato.</span></div></li></ol>
     <div class="note">En caso de ser VPO, tramitamos la solicitud con DGA para la autorización del alquiler.</div>
 <div class="note">No incluye marketing, publicación en portales ni visitas del asesor.</div>
   </div>
@@ -331,7 +338,8 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
 <li><span class="n">05</span><div><strong>Redacción del contrato (LAU)</strong><span>Preparamos y gestionamos la firma del contrato de arrendamiento.</span></div></li>
 <li><span class="n">06</span><div><strong>Inventario fotográfico</strong><span>Documentamos el estado de la vivienda y su contenido a la entrega de llaves.</span></div></li>
 <li><span class="n">07</span><div><strong>Depósito y rescate de fianza</strong><span>Tramitamos el depósito de la fianza y su rescate al finalizar el contrato.</span></div></li>
-<li><span class="n">08</span><div><strong>Certificado de eficiencia energética (CEE)</strong><span>Incluido en el paquete.</span></div></li></ol>
+<li><span class="n">08</span><div><strong>Certificado de eficiencia energética (CEE)</strong><span>Tramitamos el certificado energético obligatorio para poder alquilar la vivienda.</span></div></li>
+<li><span class="n">09</span><div><strong>Cambio de suministros</strong><span>Gestionamos el cambio de titularidad de los suministros (luz, agua y gas) a nombre del inquilino.</span></div></li></ol>
     
   </div>
 </div>
@@ -341,18 +349,19 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
   <div class="svc-l">
     <div class="eyebrow">04 · Servicio Premium</div>
     <div class="bigring">03</div>
-    <h2>Gestión integral del alquiler</h2>
-    <p class="lead">Tu alquiler, en buenas manos durante toda la vida del contrato.</p>
-    <div class="price"><div class="big">6 %</div><div class="unit">De la renta anual + IVA</div></div>
+    <h2>Paquete Alquiler + Gestión integral</h2>
+    <p class="lead">Encontramos a tu inquilino y cuidamos de tu alquiler durante toda la vida del contrato.</p>
+    <div class="price"><div class="big">1,5 + 6 %</div><div class="unit">1,5 mensualidades + IVA y 6 % de la renta anual + IVA</div></div>
     <button type="button" class="btn btn--ghost pick" data-plan="2">Solicitar este servicio</button>
   </div>
   <div class="svc-r">
-    <ol class="items"><li><span class="n">01</span><div><strong>Cobro y control de la renta</strong><span>Seguimiento mensual de los pagos y aviso inmediato ante cualquier retraso.</span></div></li>
-<li><span class="n">02</span><div><strong>Gestión de incidencias y reparaciones</strong><span>Atendemos al inquilino y coordinamos a los profesionales necesarios.</span></div></li>
-<li><span class="n">03</span><div><strong>Interlocución con el inquilino</strong><span>Somos el punto de contacto: tú no tienes que estar pendiente del teléfono.</span></div></li>
-<li><span class="n">04</span><div><strong>Actualización de la renta</strong><span>Aplicamos las actualizaciones de renta que correspondan según contrato.</span></div></li>
-<li><span class="n">05</span><div><strong>Fin de contrato y entrega de llaves</strong><span>Revisión del estado de la vivienda y gestión de la salida del inquilino.</span></div></li></ol>
-    <div class="note">Servicio independiente: no incluye el Paquete Alquiler. Se puede combinar con el Básico o el Estándar.</div>
+    <ol class="items"><li><span class="n">01</span><div><strong>Todo el Paquete Alquiler (Estándar)</strong><span>Fotografía, portales, visitas, solvencia, contrato, inventario, fianza, CEE y cambio de suministros.</span></div></li>
+<li><span class="n">02</span><div><strong>Cobro y control de la renta</strong><span>Seguimiento mensual de los pagos y aviso inmediato ante cualquier retraso.</span></div></li>
+<li><span class="n">03</span><div><strong>Gestión de incidencias y reparaciones</strong><span>Atendemos al inquilino y coordinamos a los profesionales necesarios.</span></div></li>
+<li><span class="n">04</span><div><strong>Interlocución con el inquilino</strong><span>Somos el punto de contacto: tú no tienes que estar pendiente del teléfono.</span></div></li>
+<li><span class="n">05</span><div><strong>Actualización de la renta</strong><span>Aplicamos las actualizaciones de renta que correspondan según contrato.</span></div></li>
+<li><span class="n">06</span><div><strong>Fin de contrato y entrega de llaves</strong><span>Revisión del estado de la vivienda y gestión de la salida del inquilino.</span></div></li></ol>
+    <div class="note">¿Tu vivienda ya está alquilada? Puedes contratar solo la gestión integral (puntos 02 a 06) por el 6 % de la renta anual + IVA.</div>
   </div>
 </div>
 </section>
@@ -369,19 +378,20 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
           <th scope="col">Servicio</th>
           <th scope="col"><b>BÁSICO</b><em>1 mensualidad</em><small>+ IVA</small></th>
           <th scope="col" class="hl"><b>ESTÁNDAR</b><em>1,5 mensualidades</em><small>+ IVA</small></th>
-          <th scope="col"><b>PREMIUM</b><em>6 % renta anual</em><small>+ IVA</small></th>
+          <th scope="col"><b>PREMIUM</b><em>1,5 mens. + 6 % renta anual</em><small>+ IVA</small></th>
         </tr></thead>
 <tbody><tr class="grp"><th scope="rowgroup" colspan="4">Encontrar inquilino</th></tr>
-<tr><th scope="row">Reportaje fotográfico</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Marketing en portales</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Gestión y filtro de visitas</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Estudio completo de solvencia</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
+<tr><th scope="row">Reportaje fotográfico</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Marketing en portales</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Gestión y filtro de visitas</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Estudio completo de solvencia</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
 </tbody>
 <tbody><tr class="grp"><th scope="rowgroup" colspan="4">Contrato y fianza</th></tr>
-<tr><th scope="row">Redacción y firma del contrato (LAU)</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Inventario fotográfico</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Depósito y rescate de fianza</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
-<tr><th scope="row">Certificado de eficiencia energética (CEE)</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><span class="no" aria-label="No incluido">—</span></td></tr>
+<tr><th scope="row">Redacción y firma del contrato (LAU)</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Inventario fotográfico</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Depósito y rescate de fianza</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Certificado de eficiencia energética (CEE)</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
+<tr><th scope="row">Cambio de suministros</th><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class=hl><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
 </tbody>
 <tbody><tr class="grp"><th scope="rowgroup" colspan="4">Durante el contrato</th></tr>
 <tr><th scope="row">Cobro, incidencias y relación con el inquilino</th><td><span class="no" aria-label="No incluido">—</span></td><td class=hl><span class="no" aria-label="No incluido">—</span></td><td><svg class="ck" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr>
@@ -389,7 +399,7 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
 </tbody>
       </table>
     </div>
-    <p class="fine">Precios + IVA. La Gestión integral (Premium) es un servicio independiente que no incluye el Paquete Alquiler: puede combinarse con el Básico o el Estándar.</p>
+    <p class="fine">Precios + IVA. El Premium incluye todo el Paquete Alquiler (Estándar) más la gestión integral durante el contrato. Si tu vivienda ya está alquilada, puedes contratar solo la gestión integral por el 6 % de la renta anual + IVA.</p>
   </div>
 </section>
 
@@ -403,7 +413,7 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
       <div class="contact">
         <a href="tel:+34602256261"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>602 256 261</a>
         <a href="mailto:info@adrianbotiza.es"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info@adrianbotiza.es</a>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Paseo de los Olvidados 49, 50019 Zaragoza</div>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Paseo+de+los+Olvidados+49%2C+50019+Zaragoza" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Paseo de los Olvidados 49, 50019 Zaragoza</a>
       </div>
     </div>
 
@@ -418,12 +428,13 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
         <select name="modalidad">
           <option>Básico · Trámite de alquiler cerrado</option>
           <option>Estándar · Paquete Alquiler</option>
-          <option>Premium · Gestión integral del alquiler</option>
+          <option>Premium · Paquete Alquiler + Gestión integral</option>
+          <option>Solo gestión integral (vivienda ya alquilada)</option>
           <option>Aún no lo sé, asesoradme</option>
         </select>
       </label>
       <label>Mensaje<textarea name="mensaje" rows="3" maxlength="3000"></textarea></label>
-      <div class="hp" aria-hidden="true"><label>No rellenar<input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp" aria-hidden="true"><label>No rellenar<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" name="privacidad" required> Acepto que AB Inmobiliaria use estos datos para responder a mi solicitud.</label>
       <button type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Solicitar información</span></button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
@@ -441,6 +452,10 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
 <footer>
   <div class="wrap">
     <img src="logo.png" alt="Adrián Botiza Inmobiliaria" width="900" height="354">
+    <div class="social">
+      <a href="https://adrianbotiza.es" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>adrianbotiza.es</a>
+      <a href="https://www.instagram.com/adrianbotiza/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@adrianbotiza</a>
+    </div>
     <span>AB Inmobiliaria · Zaragoza · 2026</span>
   </div>
 </footer>
@@ -545,6 +560,8 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
   select.addEventListener('change', function () { markPlan(select.selectedIndex < 3 ? select.selectedIndex : -1); });
 
   /* 7. Envío del formulario */
+  // Envío con FormSubmit (sin servidor propio). Tras activar, puedes sustituir el email por el código aleatorio que te envían.
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/paula@adrianbotiza.es';
   var msg = $('#msg'), btn = form.querySelector('button[type=submit]'), lbl = btn.querySelector('.lbl');
   function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
   form.addEventListener('submit', async function (e) {
@@ -552,10 +569,15 @@ form.sent .done path{animation:draw .5s .55s var(--ease) forwards}
     if (!form.checkValidity()) { show('err', 'Revisa los campos: nombre, teléfono, un email válido y la aceptación son obligatorios.'); form.reportValidity(); return; }
     btn.disabled = true; btn.classList.add('loading'); lbl.textContent = 'Enviando…'; msg.className = 'msg';
     var data = Object.fromEntries(new FormData(form).entries());
+    data.privacidad = data.privacidad ? 'Aceptada' : 'No';
+    data._subject = 'Solicitud de alquiler · ' + data.modalidad.split(' · ')[0] + ' · ' + data.nombre;
+    data._template = 'table';
+    data._captcha = 'false';
+    data._replyto = data.email;
     try {
-      var r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      var r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
       var j = await r.json().catch(function () { return {}; });
-      if (!r.ok) throw new Error(j.error || 'Error');
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Error');
       form.reset(); markPlan(-1); form.classList.add('sent');
     } catch (err) {
       show('err', 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@adrianbotiza.es.');

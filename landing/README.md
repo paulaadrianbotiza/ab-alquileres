@@ -1,36 +1,16 @@
 # AB Inmobiliaria · Landing Encargo de Alquiler
 
-Landing estática (`index.html`) + función serverless (`api/contact.js`) que envía el formulario a **info@adrianbotiza.es** mediante [Resend](https://resend.com).
+Landing estática (`index.html`). Vercel la publica automáticamente con cada cambio en `main`
+(Root Directory del proyecto: `landing`).
 
-## Estructura
+## Formulario
 
-```
-index.html            Landing
-logo.png, favicon.png, apple-touch-icon.png
-api/contact.js        POST /api/contact → email
-package.json
-```
+Se envía con [FormSubmit](https://formsubmit.co) (sin servidor ni registro) a **paula@adrianbotiza.es**.
 
-## Publicar
-
-1. Sube la carpeta a un repo de GitHub.
-2. En Vercel: **Add New → Project → Import** el repo. Framework preset: **Other**. Sin build command.
-3. Crea una cuenta en Resend y una API key.
-4. En Vercel → Project → **Settings → Environment Variables** añade:
-   - `RESEND_API_KEY` = tu API key
-   - `CONTACT_FROM` = `Web AB Inmobiliaria <web@adrianbotiza.es>` *(cuando verifiques el dominio)*
-5. **Redeploy** para que coja las variables.
-
-### Sobre el remitente
-
-- **Sin verificar dominio:** se usa `onboarding@resend.dev`, pero Resend solo deja enviar al email con el que creaste la cuenta. Crea la cuenta de Resend con `info@adrianbotiza.es` y funcionará desde el primer día.
-- **Recomendado:** en Resend → Domains añade `adrianbotiza.es`, pon los registros DNS que te indique y define `CONTACT_FROM`. Así los correos no caen en spam.
-
-El email llega con *Responder a* = email del cliente, así que basta con contestar.
-
-## Probar en local
-
-```bash
-npm i -g vercel
-vercel dev   # http://localhost:3000
-```
+- La **primera vez** que alguien envía el formulario, FormSubmit manda un email de activación
+  a paula@adrianbotiza.es. Hay que pulsar **Activate Form**; a partir de ahí llegan todas las solicitudes.
+- En ese email (o en el siguiente) FormSubmit da un **código aleatorio**. Para ocultar tu email a bots,
+  sustituye en `index.html` la línea
+  `var FORM_ENDPOINT = 'https://formsubmit.co/ajax/paula@adrianbotiza.es';`
+  por `'https://formsubmit.co/ajax/TU_CODIGO'`.
+- Al pulsar *Responder* en el email, contestas directamente al cliente.
